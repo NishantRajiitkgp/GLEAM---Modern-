@@ -9,7 +9,7 @@ const reviews = [
     initial: "S",
     text: "\"I had my interior detailing done at Gleam, and they did an incredible job! My car looks and smells like new again. The attention to detail and the level of cleanliness they achieved exceeded my expectations.\"",
     car: "AUDI TT / Ceramic Coating",
-    image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=800"
+    image: "/review-sarah.jpeg"
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const reviews = [
     initial: "M",
     text: "\"The paint correction service is absolutely phenomenal. My 5-year-old car looks like it just rolled out of the showroom. The team was professional and the results speak for themselves.\"",
     car: "BMW M4 / Paint Correction",
-    image: "https://images.unsplash.com/photo-1555353540-64fd1b6226f7?auto=format&fit=crop&q=80&w=800"
+    image: "/review-michael.jpeg"
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ const reviews = [
     initial: "D",
     text: "\"I've tried many detailing services in Colorado, but Gleam is by far the best. Their attention to detail is unmatched. The ceramic coating they applied has kept my car looking pristine for months.\"",
     car: "PORSCHE 911 / Full Detailing",
-    image: "https://images.unsplash.com/photo-1503376712341-0048236723a6?auto=format&fit=crop&q=80&w=800"
+    image: "/review-david.jpeg"
   }
 ];
 
@@ -41,17 +41,17 @@ const complexServices = [
   {
     title: "Ceramic Coating",
     desc: "A protective liquid polymer applied to a vehicle's exterior, bonding with the paint to form a highly durable, hydrophobic shield that ensures long-lasting protection and a brilliant, glossy shine.",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=800"
+    image: "/service-ceramic.jpeg"
   },
   {
     title: "Paint Correction",
     desc: "A professional process that restores and enhances vehicle paint by carefully removing swirl marks, scratches, oxidation, and other imperfections using advanced tools and refined techniques.",
-    image: "https://images.unsplash.com/photo-1600661653561-629509216228?auto=format&fit=crop&q=80&w=800"
+    image: "/service-paint.jpeg"
   },
   {
     title: "Exterior Wash",
     desc: "This includes a thorough exterior cleaning of the car's body, removing dirt, dust, and grime. It typically involves careful hand washing, using high-quality car wash soap, and properly drying the vehicle.",
-    image: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&q=80&w=800"
+    image: "/service-exterior.jpeg"
   }
 ];
 
@@ -118,12 +118,12 @@ export default function App() {
       />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 mix-blend-difference p-6 flex justify-between items-center">
-        <div className="font-['Anton'] text-2xl tracking-widest uppercase flex items-center gap-2 cursor-pointer" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
-          <svg width="40" height="16" viewBox="0 0 80 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2 14 C 15 2, 35 -2, 55 4 C 65 7, 75 12, 78 14" stroke="#E23232" strokeWidth="3" strokeLinecap="round" fill="none"/>
-          </svg>
+      <nav className="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center bg-black/30 backdrop-blur-md border-b border-white/10">
+        <div className="font-['Anton'] text-2xl tracking-widest uppercase relative cursor-pointer inline-block" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
           GLEAM
+          <svg width="100%" height="10" viewBox="0 0 80 10" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute -top-3 left-0 w-full">
+            <path d="M2 8 C 15 1, 35 -1, 55 3 C 65 5, 75 7, 78 8" stroke="#E23232" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
+          </svg>
         </div>
         <div className="hidden md:flex gap-8 font-mono text-xs uppercase tracking-widest">
           {['Services', 'Work', 'About', 'Pricing'].map((item) => (
@@ -141,12 +141,30 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 pt-32 pb-20 overflow-hidden">
-        <motion.div style={{ y: heroY }} className="absolute top-0 right-0 w-full md:w-2/3 h-full opacity-30 md:opacity-50 z-0 pointer-events-none">
-          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&q=80&w=1200" alt="Hero" className="w-full h-full object-cover grayscale contrast-125 mask-image-gradient" style={{ maskImage: 'linear-gradient(to left, black, transparent)' }} />
+        {/* Video Background */}
+        <motion.div
+          style={{ y: heroY }}
+          className="absolute inset-0 z-0 pointer-events-none"
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+          {/* Dark overlay so text stays legible */}
+          <div className="absolute inset-0 bg-[#050505]/40" />
+          {/* Left vignette to blend into page bg */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #050505 20%, rgba(5,5,5,0.6) 50%, transparent 70%)' }} />
+          {/* Bottom vignette */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #050505 0%, transparent 25%)' }} />
         </motion.div>
         
-        <div className="relative z-10 max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12">
-          <div className="w-full lg:w-3/5">
+        <div className="relative z-10 max-w-[1600px] mx-auto w-full flex flex-col gap-10">
+          <div className="w-full">
             <div className="overflow-hidden">
               <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="text-[15vw] lg:text-[10vw] font-['Anton'] leading-[0.8] uppercase tracking-tighter">
                 Automotive
@@ -163,14 +181,14 @@ export default function App() {
           </div>
 
           {/* Hero Booking Widget */}
-          <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="w-full lg:w-1/3 border border-white/20 p-8 rounded-3xl backdrop-blur-md bg-black/40" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="w-full max-w-xl border border-white/20 p-8 rounded-3xl backdrop-blur-md bg-black/40" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
             <div className="flex items-center gap-4 border-b border-white/20 pb-6 mb-6">
               <MapPin className="text-[#E23232] w-6 h-6 shrink-0" />
               <input type="text" placeholder="ENTER YOUR ADDRESS" className="bg-transparent outline-none font-mono text-sm w-full uppercase placeholder:text-white/30 text-white" />
             </div>
             <div className="flex flex-wrap gap-2 mb-8">
               {Object.keys(vehiclePrices).map((vehicle) => (
-                <button 
+                <button
                   key={vehicle}
                   onClick={() => setSelectedVehicle(vehicle)}
                   className={`px-5 py-2.5 font-mono text-xs uppercase tracking-wider rounded-full border transition-all ${selectedVehicle === vehicle ? 'bg-[#E23232] border-[#E23232] text-white' : 'border-white/20 text-white/60 hover:border-white hover:text-white'}`}
@@ -215,10 +233,10 @@ export default function App() {
           </h2>
           
           <div ref={collageRef} className="flex justify-center items-center h-[300px] lg:h-[450px] relative mb-24 w-full max-w-5xl mx-auto">
-            <motion.img style={{ x: x1 }} src="https://images.unsplash.com/photo-1600661653561-629509216228?q=80&w=400&auto=format&fit=crop" alt="Detail 1" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 transition-all duration-500 -rotate-[15deg] z-10" />
-            <motion.img style={{ x: x2 }} src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=400&auto=format&fit=crop" alt="Detail 2" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 transition-all duration-500 -rotate-[5deg] z-20" />
-            <motion.img style={{ x: x3 }} src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=400&auto=format&fit=crop" alt="Detail 3" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 transition-all duration-500 rotate-[5deg] z-40" />
-            <motion.img style={{ x: x4 }} src="https://images.unsplash.com/photo-1587560699334-bea93391dcef?q=80&w=400&auto=format&fit=crop" alt="Detail 4" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 transition-all duration-500 rotate-[15deg] z-30" />
+            <motion.img style={{ x: x1 }} src="/collage-1.jpeg" alt="Detail 1" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 hover:z-50 transition-all duration-500 -rotate-[15deg] z-10" />
+            <motion.img style={{ x: x2 }} src="/collage-2.jpeg" alt="Detail 2" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 hover:z-50 transition-all duration-500 -rotate-[5deg] z-20" />
+            <motion.img style={{ x: x3 }} src="/collage-3.jpeg" alt="Detail 3" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 hover:z-50 transition-all duration-500 rotate-[5deg] z-40" />
+            <motion.img style={{ x: x4 }} src="/collage-4.jpeg" alt="Detail 4" className="absolute w-[160px] lg:w-[280px] h-[220px] lg:h-[380px] object-cover border-[4px] border-[#222] grayscale hover:grayscale-0 hover:z-50 transition-all duration-500 rotate-[15deg] z-30" />
           </div>
 
           <p className="font-serif italic text-2xl md:text-4xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-16">
@@ -276,21 +294,21 @@ export default function App() {
           </div>
           
           <div className="lg:w-1/2 w-full grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="border border-black/20 p-10 rounded-3xl">
-              <h3 className="text-7xl font-['Anton'] mb-4">12+</h3>
-              <p className="font-mono text-sm uppercase tracking-widest font-bold">Years Experience</p>
+            <div className="border border-black/20 p-10 rounded-3xl group hover:bg-black hover:border-black transition-all duration-300 cursor-default">
+              <h3 className="text-7xl font-['Anton'] mb-4 group-hover:text-[#E23232] transition-colors duration-300">12+</h3>
+              <p className="font-mono text-sm uppercase tracking-widest font-bold group-hover:text-white transition-colors duration-300">Years Experience</p>
             </div>
-            <div className="border border-black/20 p-10 rounded-3xl">
-              <h3 className="text-7xl font-['Anton'] mb-4">5k+</h3>
-              <p className="font-mono text-sm uppercase tracking-widest font-bold">Cars Detailed</p>
+            <div className="border border-black/20 p-10 rounded-3xl group hover:bg-black hover:border-black transition-all duration-300 cursor-default">
+              <h3 className="text-7xl font-['Anton'] mb-4 group-hover:text-[#E23232] transition-colors duration-300">5k+</h3>
+              <p className="font-mono text-sm uppercase tracking-widest font-bold group-hover:text-white transition-colors duration-300">Cars Detailed</p>
             </div>
-            <div className="md:col-span-2 border border-black/20 p-10 rounded-3xl flex flex-col md:flex-row gap-10 items-start md:items-center">
-              <div className="w-16 h-16 rounded-full bg-black flex items-center justify-center shrink-0">
-                <Star className="w-8 h-8 text-[#E23232] fill-[#E23232]" />
+            <div className="md:col-span-2 border border-black/20 p-10 rounded-3xl flex flex-col md:flex-row gap-10 items-start md:items-center group hover:bg-black hover:border-black transition-all duration-300 cursor-default">
+              <div className="w-16 h-16 rounded-full bg-black group-hover:bg-[#E23232] flex items-center justify-center shrink-0 transition-colors duration-300">
+                <Star className="w-8 h-8 text-[#E23232] fill-[#E23232] group-hover:text-black group-hover:fill-black transition-colors duration-300" />
               </div>
               <div>
-                <h4 className="text-2xl font-['Anton'] uppercase mb-2">High-End Equipment</h4>
-                <p className="font-sans font-medium text-black/70">We use advanced tools, eco-friendly products, and modern techniques to ensure the absolute highest level of quality.</p>
+                <h4 className="text-2xl font-['Anton'] uppercase mb-2 group-hover:text-white transition-colors duration-300">High-End Equipment</h4>
+                <p className="font-sans font-medium text-black/70 group-hover:text-white/70 transition-colors duration-300">We use advanced tools, eco-friendly products, and modern techniques to ensure the absolute highest level of quality.</p>
               </div>
             </div>
           </div>
@@ -309,10 +327,14 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pricingCards.map((card, idx) => (
-              <div key={idx} className={`${card.bg} ${card.text} p-12 rounded-3xl flex flex-col h-[500px] border border-white/10 group`} onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
+              <div
+                key={idx}
+                className={`${card.bg} ${card.text} p-12 rounded-3xl flex flex-col h-[500px] border border-white/10 transition-transform duration-300 hover:scale-[1.03] hover:-translate-y-2 cursor-default`}
+                onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}
+              >
                 <h3 className={`text-7xl font-['Anton'] mb-6 ${card.accent}`}>{card.price}</h3>
                 <h4 className="text-3xl font-['Anton'] uppercase mb-6">{card.title}</h4>
-                <p className={`font-serif italic text-lg opacity-70 mb-12 flex-grow`}>{card.desc}</p>
+                <p className="font-serif italic text-lg opacity-70 mb-12 flex-grow">{card.desc}</p>
                 <button className={`font-mono text-xs uppercase tracking-widest border ${card.bg === 'bg-[#E23232]' ? 'border-black hover:bg-black hover:text-[#E23232]' : 'border-white/30 hover:bg-white hover:text-black'} px-8 py-4 rounded-full transition-all self-start`}>
                   Book Now
                 </button>
@@ -327,7 +349,7 @@ export default function App() {
         <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row gap-20 items-center">
           <div className="lg:w-1/2 relative">
             <div className="aspect-[4/5] overflow-hidden rounded-3xl">
-              <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&q=80&w=800" alt="Client" className="w-full h-full object-cover grayscale" />
+              <img src={reviews[currentReview].image} alt="Client" className="w-full h-full object-cover" />
             </div>
             <div className="absolute top-10 -right-10 w-32 h-32 bg-[#E23232] rounded-full flex items-center justify-center text-black font-['Anton'] text-5xl rotate-12">
               "
@@ -367,24 +389,25 @@ export default function App() {
 
       {/* Booking Form */}
       <section className="py-32 px-6 md:px-12 relative overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop" alt="Bg" className="w-full h-full object-cover grayscale" />
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <img src="/booking-bg.jpeg" alt="Bg" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/10" />
         </div>
-        
-        <div className="max-w-[1000px] mx-auto relative z-10 bg-[#111] border border-white/10 p-10 md:p-20 rounded-[3rem]">
+
+        <div className="max-w-[1000px] mx-auto relative z-10 bg-black/10 backdrop-blur-sm border border-white/10 p-10 md:p-20 rounded-[3rem]" style={{ boxShadow: '0 8px 64px 0 rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.06)' }}>
           <h2 className="text-6xl md:text-8xl font-['Anton'] uppercase leading-[0.9] mb-4 text-center">Book an<br/><span className="text-[#E23232]">Appointment</span></h2>
           <p className="font-mono text-sm text-white/50 uppercase tracking-widest text-center mb-16">Ready for a spotless ride? Let's get started.</p>
           
           <form className="flex flex-col gap-8">
             <div className="flex flex-col md:flex-row gap-8">
-              <input type="text" placeholder="FULL NAME" className="w-full bg-transparent border-b border-white/20 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors placeholder:text-white/30" />
-              <input type="email" placeholder="EMAIL ADDRESS" className="w-full bg-transparent border-b border-white/20 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors placeholder:text-white/30" />
+              <input type="text" placeholder="FULL NAME" className="w-full bg-transparent border-b border-white/40 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors text-white placeholder:text-white" />
+              <input type="email" placeholder="EMAIL ADDRESS" className="w-full bg-transparent border-b border-white/40 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors text-white placeholder:text-white" />
             </div>
             <div className="flex flex-col md:flex-row gap-8">
-              <input type="tel" placeholder="PHONE NUMBER" className="w-full bg-transparent border-b border-white/20 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors placeholder:text-white/30" />
-              <input type="text" placeholder="VEHICLE MAKE/MODEL" className="w-full bg-transparent border-b border-white/20 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors placeholder:text-white/30" />
+              <input type="tel" placeholder="PHONE NUMBER" className="w-full bg-transparent border-b border-white/40 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors text-white placeholder:text-white" />
+              <input type="text" placeholder="VEHICLE MAKE/MODEL" className="w-full bg-transparent border-b border-white/40 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors text-white placeholder:text-white" />
             </div>
-            <textarea placeholder="ADDITIONAL REQUESTS" rows={4} className="w-full bg-transparent border-b border-white/20 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors placeholder:text-white/30 resize-none"></textarea>
+            <textarea placeholder="ADDITIONAL REQUESTS" rows={4} className="w-full bg-transparent border-b border-white/40 py-4 font-mono text-sm uppercase outline-none focus:border-[#E23232] transition-colors text-white placeholder:text-white resize-none"></textarea>
             
             <button type="button" className="bg-[#E23232] text-white font-['Anton'] text-2xl uppercase tracking-wider py-6 px-10 rounded-full hover:bg-white hover:text-black transition-all mt-8" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
               Submit Request
@@ -397,9 +420,12 @@ export default function App() {
       <footer className="pt-32 pb-10 px-6 md:px-12 border-t border-white/10 bg-[#0a0a0a]">
         <div className="max-w-[1600px] mx-auto">
           <div className="flex flex-col items-center text-center mb-32">
-            <svg width="80" height="16" viewBox="0 0 80 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-6">
-              <path d="M2 14 C 15 2, 35 -2, 55 4 C 65 7, 75 12, 78 14" stroke="#E23232" strokeWidth="3" strokeLinecap="round" fill="none"/>
-            </svg>
+            <div className="font-['Anton'] text-2xl tracking-widest uppercase relative cursor-pointer inline-block mb-12">
+              GLEAM
+              <svg width="100%" height="10" viewBox="0 0 80 10" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute -top-3 left-0 w-full">
+                <path d="M2 8 C 15 1, 35 -1, 55 3 C 65 5, 75 7, 78 8" stroke="#E23232" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
+              </svg>
+            </div>
             <h2 className="text-5xl md:text-[7rem] font-['Anton'] uppercase leading-[0.9] mb-12 max-w-5xl">
               TURN EVERY RIDE INTO A STATEMENT
             </h2>

@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm uninstall @google/genai)"
+      "Bash(npm uninstall @google/genai)",
+      "Bash(npm run dev)"
     ]
   }
 }
